@@ -1,0 +1,192 @@
+/* Lantern Maze: a night-labyrinth look. Warm lantern amber against
+   deep indigo stone, with a panel for the map that fills in. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 50% -10%, #232c52 0%, #0b0e1e 55%, #05070f 100%);
+  color: #e8e4d8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 14px 22px 6px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+  color: #ffd95a;
+  text-shadow: 0 0 18px rgba(255, 190, 90, 0.45);
+}
+
+header p {
+  margin: 0;
+  color: #aab0cc;
+  font-style: italic;
+}
+
+#hud {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 4px 22px 10px;
+  font-size: 17px;
+}
+
+#hud b {
+  color: #ffe9a8;
+  font-variant-numeric: tabular-nums;
+}
+
+#hud .lbl {
+  color: #8d94b5;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-right: 5px;
+}
+
+main {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  padding: 0 22px 22px;
+  flex-wrap: wrap;
+}
+
+#stage {
+  position: relative;
+  border: 2px solid #8a6f4d;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(255, 190, 90, 0.12);
+  background: #05070f;
+}
+
+#view {
+  display: block;
+  cursor: pointer;
+}
+
+aside {
+  width: 230px;
+  background: rgba(13, 17, 34, 0.85);
+  border: 1px solid #3a4266;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+aside h2 {
+  margin: 2px 0 8px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffd95a;
+}
+
+#map {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border: 1px solid #3a4266;
+  border-radius: 4px;
+  background: #070a16;
+}
+
+#msg {
+  min-height: 40px;
+  margin: 10px 0;
+  color: #ffe9a8;
+  font-style: italic;
+  font-size: 14px;
+}
+
+.legend {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c6cbe0;
+}
+
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.controls {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #8d94b5;
+  line-height: 1.7;
+}
+
+button {
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #8a6f4d;
+  background: #2a2118;
+  color: #ffe9a8;
+  padding: 8px 14px;
+  margin: 6px 6px 0 0;
+}
+
+button:hover {
+  background: #3d2f1d;
+}
+
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(5, 7, 15, 0.82);
+  padding: 24px;
+  z-index: 3;
+}
+
+#overlay.hidden {
+  display: none;
+}
+
+#overlay h1 {
+  margin: 0 0 10px;
+  font-size: 40px;
+  color: #ffd95a;
+  text-shadow: 0 0 24px rgba(255, 190, 90, 0.6);
+}
+
+#overlay p {
+  max-width: 480px;
+  line-height: 1.6;
+  color: #e8e4d8;
+}
+
+#overlay button {
+  font-size: 18px;
+  padding: 10px 22px;
+  margin-top: 12px;
+}
+
+footer {
+  padding: 0 22px 18px;
+  color: #6d7390;
+  font-size: 13px;
+}
